@@ -11,12 +11,12 @@ export default tool({
 	 "#0ea5e9",
 	 "#082f49"
 	],
-	"net": true,
 	"intro": [
 	 "Descubre que puertos tiene abiertos una maquina. Aqui solo vale -sT (TCP connect).",
-	 "$ nmap -sT -Pn -p 22,80,443 scanme.nmap.org",
-	 "$ nmap -sT -Pn -sV -p 80 scanme.nmap.org",
-	 "$ nmap -sT -Pn --top-ports 20 scanme.nmap.org",
-	 "scanme.nmap.org es un objetivo que el proyecto Nmap permite escanear con moderacion."
+	 "Practica sin Internet: levanta un servidor local y escanealo.",
+	 "$ python3 -m http.server 8000 &",
+	 "$ nmap -sT -p 1-10000 localhost",
+	 "$ nmap -sT -sV -p 8000 localhost",
+	 "$ kill %1   # para el servidor"
 	]
 });

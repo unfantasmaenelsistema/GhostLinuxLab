@@ -230,7 +230,8 @@ export interface DistroEntry {
 }
 
 /** The images offered, debian first. */
-export const DISTROS_OFFERED: readonly DistroEntry[] = DISTROS;
+// Ghost: el sitio vive en una subcarpeta; las URLs /distros/x pasan a ser relativas a la pagina
+export const DISTROS_OFFERED: readonly DistroEntry[] = DISTROS.map((d) => (typeof d.url === "string" && d.url.startsWith("/distros/") ? { ...d, url: new URL("." + d.url, document.baseURI).href } : d));
 /** The ?distro= default. */
 export const DEFAULT_DISTRO = DISTROS_OFFERED.find((d) => d.name === "kali")?.name ?? DISTROS_OFFERED.find((d) => d.name === "debian")?.name ?? DISTROS_OFFERED[0]?.name ?? "none";
 
@@ -654,6 +655,8 @@ export function readConfig(search: string = location.search, saved: Record<strin
 	const params = new URLSearchParams(saved);
 	for (const k of SETTING_NAMES) if (url.has(k)) params.set(k, url.get(k)!);
 	if (params.get("net") === "0") params.set("wisp", "0");
+	// Ghost: sin red por defecto (no hay Wisp propio todavia); KW_WISP en la compilacion, ?net=1 o ?wisp= la activan.
+	if (!params.has("wisp") && params.get("net") !== "1" && !__KW_WISP__.length) params.set("wisp", "0");
 	params.delete("net");
 	const coarse = isCoarse();
 	const mobileUA = isMobileUA();

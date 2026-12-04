@@ -11,10 +11,13 @@ export default tool({
 	 "#0d9488",
 	 "#042f2e"
 	],
-	"net": true,
 	"intro": [
-	 "Habla a mano con un servicio: aqui un HTTP minimo.",
-	 "$ printf 'HEAD / HTTP/1.0\\r\\nHost: example.com\\r\\n\\r\\n' | ncat example.com 80",
-	 "$ ncat -v scanme.nmap.org 22 </dev/null   # lee el banner del servicio"
+	 "Habla a mano con un servicio. Prueba una conversacion entre dos conexiones en esta maquina:",
+	 "$ ncat -l 4444 &            # escucha en el puerto 4444",
+	 "$ echo 'hola desde el cliente' | ncat localhost 4444",
+	 "$ jobs; kill %1",
+	 "Un HTTP a mano contra un servidor local:",
+	 "$ python3 -m http.server 8000 &",
+	 "$ printf 'GET / HTTP/1.0\\r\\n\\r\\n' | ncat localhost 8000 | head"
 	]
 });

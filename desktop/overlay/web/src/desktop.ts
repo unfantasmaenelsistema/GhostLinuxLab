@@ -85,7 +85,7 @@ const DEFAULT_LUMA = 0.04;
 
 /** Built-in wallpapers, drawn in CSS. */
 export const PRESETS: Preset[] = [
-	{ id: "ghost", name: "Ghost Academy", css: "url(/ghost-logo.png) center 46% / 210px no-repeat, radial-gradient(70% 55% at 50% 42%, rgb(56 232 176 / 14%), transparent 70%), radial-gradient(120% 90% at 15% 0%, #12233a 0%, #0a1220 45%, #04070c 100%)", luma: 0.07 },
+	{ id: "ghost", name: "Ghost Academy", css: "url(ghost-logo.png) center 46% / 210px no-repeat, radial-gradient(70% 55% at 50% 42%, rgb(56 232 176 / 14%), transparent 70%), radial-gradient(120% 90% at 15% 0%, #12233a 0%, #0a1220 45%, #04070c 100%)", luma: 0.07 },
 	{ id: "graphite", name: "Graphite", css: "linear-gradient(165deg, #2a2a2a 0%, #131313 45%, #050505 100%)", luma: 0.08 },
 	{ id: "midnight", name: "Midnight", css: "radial-gradient(120% 90% at 15% 0%, #1d2c52 0%, #0a1328 45%, #03050b 100%)", luma: 0.06 },
 	{ id: "aurora", name: "Aurora", css: "radial-gradient(80% 60% at 82% 8%, rgb(30 170 135 / 50%), transparent 70%), radial-gradient(90% 70% at 8% 35%, rgb(80 64 190 / 50%), transparent 70%), linear-gradient(#06080f, #020305)", luma: 0.1 },

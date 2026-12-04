@@ -11,7 +11,8 @@ El estado (.deploy-state.json) no se sube a git: es la copia local de lo que hay
 import hashlib, json, pathlib, subprocess, sys, time, zipfile
 
 root = pathlib.Path(__file__).parent
-site = root / "site"
+site = root / "desktop" / "_src" / "web" / ".output" / "public"   # salida del escritorio (node desktop/build.mjs)
+htaccess = root / "desktop" / "htaccess.txt"
 dist = root / "dist"
 # Ruta dentro de la raiz de la academia (el ZIP se descomprime en la raiz, como los de los demas cursos)
 PREFIX = "11_Recursos/Cursos/GhostLinux/lab/"
@@ -29,13 +30,13 @@ def sha(p: pathlib.Path) -> str:
 
 
 def scan() -> dict:
-    out = {}
+    out = {".htaccess": htaccess}
     for p in sorted(site.rglob("*")):
-        if p.is_file():
+        if p.is_file() and not p.name.endswith((".br", ".gz", ".zst")):
             rel = p.relative_to(site).as_posix()
             if not rel.isascii() or " " in rel:
                 sys.exit(f"nombre no valido para el hosting (solo ASCII y sin espacios): {rel}")
-            out[rel] = sha(p)
+            out[rel] = p
     return out
 
 
@@ -48,8 +49,10 @@ def main():
         print("estado guardado: el hosting se considera al dia")
         return
 
-    subprocess.run([sys.executable, str(root / "build.py")], check=True)
-    now = scan()
+    if not site.exists():
+        sys.exit("falta la salida: ejecuta antes  node desktop/build.mjs")
+    files = scan()
+    now = {r: sha(p) for r, p in files.items()}
     old = {} if "--all" in sys.argv or not state_file.exists() else json.loads(state_file.read_text())
     changed = [r for r, h in now.items() if old.get(r) != h]
     gone = [r for r in old if r not in now]
@@ -63,7 +66,7 @@ def main():
     with zipfile.ZipFile(name, "w") as z:
         for rel in changed:
             heavy = rel.endswith((".erofs", ".wasm"))
-            z.write(site / rel, PREFIX + rel, compress_type=zipfile.ZIP_STORED if heavy else zipfile.ZIP_DEFLATED)
+            z.write(files[rel], PREFIX + rel, compress_type=zipfile.ZIP_STORED if heavy else zipfile.ZIP_DEFLATED)
         if gone:
             z.writestr("_BORRAR_DEL_HOSTING.txt", "\n".join(PREFIX + g for g in gone) + "\n")
     pending_file.write_text(json.dumps(now, indent=1))

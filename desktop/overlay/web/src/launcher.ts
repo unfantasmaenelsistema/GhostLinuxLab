@@ -142,7 +142,7 @@ const DISTRO_NAMES: Record<Distro, string> = { alpine: "Alpine", debian: "Debian
 export function unavailable(d: AppDef): string | null {
 	if (isPageApp(d)) return d.unavailable?.() ?? null;
 	if (d.needs?.display && !KW.config.display) return "needs the display (off with ?display=0)";
-	if (d.needs?.net && !KW.config.net) return "needs the network (off with ?net=0)";
+	if (d.needs?.net && !KW.config.net) return "necesita red: este laboratorio no sale a Internet por ahora (practica con localhost)";
 	if (d.needs?.sound && !KW.config.sound) return "needs sound (off with ?sound=0)";
 	if (d.needs?.camera && !KW.config.cam) return "needs the camera (off with ?cam=0)";
 	if (d.needs?.cpus && KW.config.cpus < d.needs.cpus) return `needs ${d.needs.cpus} or more CPUs (Settings, Machine, CPUs; this boot has ${KW.config.cpus})`;
