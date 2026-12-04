@@ -25,7 +25,7 @@ import tools from "./tools/index.ts";
 import type { App, Group } from "./types.ts";
 import { desktop as pageDesktop } from "../wm.ts";
 
-export const GROUPS: Group[] = [system, kali, retos, agents, tools, runtimes, servers, linux, browsers, desktop, games, media, gl];
+export const GROUPS: Group[] = [system, kali, retos]  // Ghost Academy: solo lo que funciona en Kali sin red;
 /** Every app, hidden ones too, in the groups' order. */
 export const APPS: App[] = GROUPS.flatMap((g) => g.apps);
 

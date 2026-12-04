@@ -6,10 +6,14 @@ import reto2 from "./retos/reto2.ts";
 import reto3 from "./retos/reto3.ts";
 import reto4 from "./retos/reto4.ts";
 import reto5 from "./retos/reto5.ts";
+import reto6 from "./retos/reto6.ts";
+import reto7 from "./retos/reto7.ts";
+import reto8 from "./retos/reto8.ts";
+import reto9 from "./retos/reto9.ts";
 
 export default defineGroup({
-	id: "retos", title: "Retos", desc: "CTF locales con bandera: reconocimiento, web, SQLi, fuerza bruta, netcat",
+	id: "retos", title: "Retos", desc: "9 CTF locales con bandera: reconocimiento, web, SQLi, fuerza bruta, netcat, logs, hashes, forense",
 	// Una bandera.
 	icon: { svg: '<path fill="currentColor" d="M6 2h2v20H6z"/><path fill="currentColor" d="M9 3h11l-3 4.5L20 12H9z"/>' },
 	colors: ["#f59e0b", "#451a03"],
-}, [reto1, reto2, reto3, reto4, reto5]);
+}, [reto1, reto2, reto3, reto4, reto5, reto6, reto7, reto8, reto9]);

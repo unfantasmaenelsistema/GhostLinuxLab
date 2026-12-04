@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MIT
+// Ghost Academy: reto 8 (generado por desktop/gen_retos.py).
+import { tool } from "../_tool.ts";
+
+export default tool({
+	id: "reto8",
+	title: "Reto 8 · Contrasenas y hashes",
+	desc: "Craquea un hash MD5 con un diccionario",
+	icon: "#️⃣",
+	colors: ["#9333ea", "#3b0764"],
+	pre: [],
+	intro: ["hashes.txt contiene los hashes MD5 de tres usuarios. La bandera es GLL{<clave de admin>}.", "1) Mira el fichero:                  $ cat hashes.txt", "2) Con John the Ripper:              $ john --format=raw-md5 --wordlist=diccionario.txt hashes.txt", "                                     $ john --show --format=raw-md5 hashes.txt", "3) O en Python (reto extra): recorre diccionario.txt y compara hashlib.md5(palabra.encode()).hexdigest().", "Identifica un hash desconocido con:  $ hashid <hash>", "Al terminar:  $ python3 comprobar.py 'GLL{...}'   (verifica tu bandera y cuenta tu progreso)"],
+	files: {"comprobar.py": "import hashlib, os, sys\nH = \"f2d179d0a628de55bd47edcb59260776d75786bbb5f04b8c92317f54f2043264\"\nN = 8\nTOTAL = 9\nP = os.path.expanduser(\"~/.ghostlab-progreso\")\n\ndef hechos():\n    return sorted(set(open(P).read().split())) if os.path.exists(P) else []\n\ndef resumen():\n    h = hechos()\n    print(\"Progreso: %d/%d retos superados (%s)\" % (len(h), TOTAL, \", \".join(h) or \"ninguno\"))\n\nf = \" \".join(sys.argv[1:]).strip()\nif not f:\n    print(\"Uso: python3 comprobar.py 'GLL{...}'\")\n    resumen()\nelif hashlib.sha256(f.encode()).hexdigest() == H:\n    if \"reto%d\" % N not in hechos():\n        open(P, \"a\").write(\"reto%d\\n\" % N)\n    print(\"CORRECTO. Reto superado.\")\n    resumen()\nelse:\n    print(\"No es esa. Sigue buscando.\")\n", "hashes.txt": "ana:6cae5deced2f4f510040013690d96267\nluis:7b08b9eb96845b169b713669020f6be4\nadmin:8e008086787aba396149bf1f7253a804\n", "diccionario.txt": "123456\npassword\n12345678\nqwerty\nabc123\nmonkey\nletmein\ntrustno1\ndragon\nbaseball\niloveyou\nmaster\nsunshine\nashley\nbailey\npassw0rd\nshadow\n123123\n654321\nsuperman\nqazwsx\nmichael\nfootball\nwelcome\njesus\nninja\nmustang\npassword1\nadmin\nadmin123\nroot\ntoor\nprincess\nazerty\nhola1234\ncontrasena\n123456789\n1234567\n111111\n000000\nfreedom\nwhatever\nstarwars\nhunter\ncharlie\n696969\nbatman\naccess\nflower\nhello\ncheese\nlovely\njordan\npepper\nzaq12wsx\nlove\ndragon2020\nsummer\nghost\nfantasma\nkali\nlinux\nsecret\nchangeme\ndefault\nguest\nlogin\npass\ntest\nqwerty123\nletmein1\nmaria\ncarlos\nalicante\nmadrid\nfantasma99\nprimavera\nverano2021\nfutbol\nbarcelona\nreal madrid\nestrella\nluna123\ncerveza\npaella\nplaya\nsevilla\nvalencia\ntortuga\nmariposa\nchocolate\nnaranja\nlimon\npelota\nguitarra\namigos\nfamilia\ntrabajo\noficina\nservidor\nteclado\nraton\npantalla\ninternet\nwifi1234\nrouter\nclaveSegura\nGhost2024\nkali2024\nhackme\npentest\nnmap123\nhydra\nsqlmap\nmetasploit\nwireshark\nburpsuite\n"},
+});

@@ -5,9 +5,9 @@
 // An inline group: the launcher shows them at its top level, ahead of the
 // folders. One file per app in this folder, listed below in the order shown.
 import { defineGroup } from "../types.ts";
-import browser from "./browser.ts";
+import docs from "./docs.ts";
 import settings from "./settings.ts";
 import system from "./system.ts";
 import terminal from "./terminal.ts";
 
-export default defineGroup({ id: "system", title: "System", desc: "The page's own apps", inline: true }, [terminal, browser, settings, system]);
+export default defineGroup({ id: "system", title: "System", desc: "The page's own apps", inline: true }, [terminal, settings, system, docs]);

@@ -90,7 +90,7 @@ export const desktop = createDesktop<HTMLElement | ReactNode, WindowSpec>({
 	// The prefix and an arrow snaps the focused window.
 	windowCommands: { "snap-left": { keys: ["←"] }, "snap-right": { keys: ["→"] }, "snap-up": { keys: ["↑"] }, "snap-down": { keys: ["↓"] } },
 	// A fresh profile's pins: the console's Terminal, Settings and Docs; Docs came after profiles had stored their own.
-	pins: { defaults: ["terminal", "group:kali", "settings"], later: [] },
+	pins: { defaults: ["terminal", "group:kali", "settings", "docs"], later: ["docs"] },
 	// The snap preview goes just under the window: at the z-index Workspace.tsx drew it at (wmfx.ts drawn()).
 	wm: { zIndex: (id) => Number(document.getElementById(`win-${id}`)?.style.zIndex) || 0 },
 });

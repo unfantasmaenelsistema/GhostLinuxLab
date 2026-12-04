@@ -4,25 +4,24 @@ Linux real en el navegador para practicar comandos sin VirtualBox: **Kali**, **D
 
 Motor: [unkernel](https://github.com/pithings/unkernel) (kernel Linux compilado a WebAssembly, programas aarch64 sin modificar).
 
-## Dos versiones
+## Qué es
 
-- **`site/`**: terminal sencilla (la que está publicada ahora).
-- **`desktop/`**: escritorio completo (panel, lanzador, ventanas, varias terminales) basado en la página de unkernel, con la marca de Ghost Academy y herramientas de Kali. En desarrollo; ver [desktop/README.md](desktop/README.md).
+Un **escritorio** completo (panel, lanzador, ventanas, varias terminales) con **Kali** y 9 **retos con bandera** (reconocimiento, web oculta, SQLi, fuerza bruta, netcat, buscar en el sistema, logs, hashes, forense), todo en español y sin conexión a Internet. Está basado en la página de unkernel; ver [desktop/README.md](desktop/README.md). La carpeta `site/` es la primera versión (solo terminal) y ya no se publica.
 
 ## Límites
 
-- Todo se guarda en memoria: al recargar se borra.
-- Sin ICMP (ping) ni sockets crudos; sin red entrante.
-- La red saliente en el navegador necesita un proxy Wisp (pendiente); de momento `apt` no funciona desde la web.
-- Más lento que una máquina real. Navegador reciente (Chrome/Edge; JSPI).
+- Los ficheros del alumno se guardan en el navegador (almacenamiento del sitio, OPFS): sobreviven a recargar, no a borrar los datos del sitio.
+- Sin red hacia fuera (ni `apt`, ni `pip`); sí `localhost`, que es lo que usan los retos. Sin ICMP (ping) ni sockets crudos.
+- Más lento que una máquina real (`nmap -sV` y `sqlmap` completo pueden tardar minutos). Navegador reciente (Chrome/Edge; JSPI).
+- La vista previa HTTP del sistema invitado no funciona en una subcarpeta (service worker en la raíz).
 
 ## Estructura
 
 ```
-site/            lo que se publica (index.html, vendor/, distros/, .htaccess)
-src/             plantilla de la página (build.py inserta el logo y genera site/index.html)
+desktop/         el escritorio: overlay sobre unkernel, retos (retos/*.py + gen_retos.py), build.mjs, htaccess.txt
 image/           build_kali.sh: construye kali.erofs (en WSL, con sudo)
-deploy.py        ZIP con solo lo cambiado para subir al hosting
+deploy.py        ZIP con solo lo cambiado del escritorio para subir al hosting
+site/, src/      primera version (solo terminal), obsoleta
 ```
 
 Las imágenes `site/distros/*.erofs` **no están en git** (Kali pesa 176 MB). Alpine y Debian salen de los [releases de unkernel](https://github.com/pithings/unkernel/releases) (los mismos que descarga `npx unkernel`); Kali se genera con `image/build_kali.sh`.
@@ -30,9 +29,10 @@ Las imágenes `site/distros/*.erofs` **no están en git** (Kali pesa 176 MB). Al
 ## Desarrollo local
 
 ```powershell
-npm install
-python build.py
-npm run serve        # http://localhost:8099 (http-server soporta Range)
+python desktop/setup.py          # clona unkernel, aplica el overlay, instala dependencias
+python desktop/gen_retos.py      # regenera los retos
+node desktop/build.mjs           # build estatico en desktop/_src/web/.output/public
+node desktop/serve-test.mjs 8103 # sirve bajo /11_Recursos/Cursos/GhostLinux/lab/ con COOP/COEP y Range
 ```
 
 ## Imagen de Kali
@@ -43,7 +43,7 @@ En WSL (Kali o Debian) con `debootstrap`, `qemu-user-static`, `binfmt-support`, 
 bash image/build_kali.sh      # deja ~/kali-build/kali.erofs
 ```
 
-Copia el resultado a `site/distros/kali.erofs`.
+Copia el resultado a `desktop/_distros/kali.erofs` y actualiza `distros.json` (tamano y sha256).
 
 ## Despliegue en el hosting
 

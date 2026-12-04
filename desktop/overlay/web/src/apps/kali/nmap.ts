@@ -16,7 +16,7 @@ export default tool({
 	 "Practica sin Internet: levanta un servidor local y escanealo.",
 	 "$ python3 -m http.server 8000 &",
 	 "$ nmap -sT -p 1-10000 localhost",
-	 "$ nmap -sT -sV -p 8000 localhost",
+	 "$ nmap -sT -p- localhost   # todos los puertos, 1-2 s (-sV es muy lento aqui)",
 	 "$ kill %1   # para el servidor"
 	]
 });

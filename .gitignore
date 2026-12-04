@@ -3,3 +3,4 @@ site/distros/*.erofs
 dist/
 .deploy-state.json
 .claude/
+.kali_rebuild.log

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda · GhostLinux Lab</title>
+<style>
+:root{--bg:#0b1220;--fg:#e6edf6;--mu:#93a4bd;--card:#111a2e;--bd:#223049;--ac:#38e8b0;--code:#0a1528}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--fg:#14202e;--mu:#52627a;--card:#fff;--bd:#dbe3ee;--ac:#0b8f6a;--code:#eef3f9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:26px;margin:0 0 4px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 22px}
+h2{font-size:18px;margin:28px 0 8px;padding-top:6px;border-top:1px solid var(--bd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:10px 0}
+code,pre{background:var(--code);border-radius:6px;font:13px/1.5 ui-monospace,Consolas,monospace}
+code{padding:1px 6px}pre{padding:10px 12px;overflow:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mu);font-weight:600}
+.k{display:inline-block;border:1px solid var(--bd);border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12px ui-monospace,monospace;background:var(--card)}
+a{color:var(--ac)}
+ul{padding-left:20px}li{margin:3px 0}
+.warn{border-left:3px solid #f59e0b}
+</style>
+</head>
+<body>
+<main>
+<h1>GhostLinux <span>Lab</span></h1>
+<p class="sub">Un Kali Linux real dentro del navegador, para practicar sin instalar nada. Parte de Ghost Academy.</p>
+
+<h2>Empezar</h2>
+<div class="card">
+<ol>
+<li>Abre un <b>Terminal</b> desde el panel de abajo (o la pestaña «consola», que ya está abierta). Eres el usuario <code>user</code> y <code>sudo</code> funciona sin contraseña.</li>
+<li>Abre el <b>Lanzador</b> (esquina inferior izquierda): la carpeta <b>Kali</b> trae herramientas con una guía corta, y <b>Retos</b> trae los ejercicios con bandera.</li>
+<li>Todo corre en <i>tu</i> navegador (WebAssembly). No hay servidor: lo que hagas no sale de tu equipo.</li>
+</ol>
+</div>
+
+<h2>Retos con bandera</h2>
+<p>Cada reto arranca sus propios servicios o ficheros dentro de Kali y se ataca contra <code>localhost</code>. Cuando encuentres una bandera con formato <code>GLL{...}</code>, compruébala dentro de la carpeta del reto:</p>
+<pre>python3 comprobar.py 'GLL{la_bandera}'</pre>
+<p>El comprobador cuenta tu progreso (se guarda en el equipo del alumno junto a lo demás).</p>
+<table>
+<tr><th>Reto</th><th>Qué practicas</th><th>Herramientas</th></tr>
+<tr><td>1 Reconocimiento</td><td>Encontrar un servicio escondido en un puerto raro</td><td>nmap, ncat</td></tr>
+<tr><td>2 Web oculta</td><td>Descubrir directorios sin enlazar</td><td>gobuster, ffuf, curl</td></tr>
+<tr><td>3 Inyección SQL</td><td>Sacar datos de una base de datos</td><td>sqlmap, curl</td></tr>
+<tr><td>4 Fuerza bruta</td><td>Adivinar la clave de un panel</td><td>hydra</td></tr>
+<tr><td>5 Protocolo con netcat</td><td>Hablar con un servicio y decodificar</td><td>ncat, base64, python3</td></tr>
+<tr><td>6 Buscar en el sistema</td><td>Ficheros ocultos y permisos</td><td>find, grep, tree, chmod</td></tr>
+<tr><td>7 Análisis de logs</td><td>Reconstruir un ataque SSH</td><td>grep, awk, sort, uniq</td></tr>
+<tr><td>8 Contraseñas y hashes</td><td>Crackear hashes MD5 con diccionario</td><td>john, hashid, python3</td></tr>
+<tr><td>9 Archivo sospechoso</td><td>Análisis forense básico</td><td>file, strings, xxd, base64</td></tr>
+</table>
+<div class="card warn">Úsalo solo contra los objetivos de estos ejercicios. Atacar sistemas ajenos sin autorización es delito.</div>
+
+<h2>Se guarda lo que haces</h2>
+<p>Tus ficheros y cambios se conservan en el navegador (almacenamiento del sitio) entre sesiones. Si borras los datos del sitio o usas otro navegador, empezarás de cero. En <b>Ajustes → Almacenamiento</b> puedes exportar o reiniciar el disco.</p>
+
+<h2>Sin conexión a Internet</h2>
+<p>Esta versión no tiene red hacia fuera: <code>apt</code>, <code>pip</code> o <code>curl</code> a webs externas no funcionan. Sí funciona la red entre procesos de la misma máquina (<code>localhost</code>), que es lo que usan los retos.</p>
+
+<h2>Atajos útiles</h2>
+<ul>
+<li><span class="k">Ctrl-Shift-O</span> abre el lanzador de aplicaciones.</li>
+<li><span class="k">Ctrl-A</span> y luego una tecla: <span class="k">n</span> pestaña de terminal nueva, <span class="k">x</span> cerrar pestaña, <span class="k">?</span> lista de atajos.</li>
+<li>Si un comando se queda colgado: <span class="k">Ctrl-C</span>. Para salir de una sesión: <span class="k">Ctrl-D</span>.</li>
+</ul>
+
+<h2>Límites</h2>
+<ul>
+<li>Es más lento que una máquina real. Por ejemplo <code>nmap -sV</code> y <code>sqlmap</code> sin <code>--technique=U</code> pueden tardar minutos.</li>
+<li>No hay ping (ICMP) ni sockets crudos: con nmap usa <code>-sT</code>.</li>
+<li>Necesitas un navegador reciente basado en Chrome (Chrome, Edge).</li>
+<li>La vista previa web del sistema invitado no está disponible en esta instalación.</li>
+</ul>
+
+<h2>Créditos y licencias</h2>
+<p>Motor: <a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a> (kernel de Linux compilado a WebAssembly). La página y el SDK son MIT; el kernel es GPL-2.0; las herramientas de Kali conservan cada una su licencia. Código de este laboratorio en <a href="https://github.com/unfantasmaenelsistema/GhostLinuxLab" target="_blank" rel="noopener">github.com/unfantasmaenelsistema/GhostLinuxLab</a>.</p>
+</main>
+</body>
+</html>

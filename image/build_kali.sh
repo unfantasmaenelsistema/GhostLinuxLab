@@ -12,7 +12,7 @@ MIRROR="${MIRROR:-http://http.kali.org/kali}"
 
 BASE="sudo,procps,less,vim-tiny,iproute2,curl,wget,ca-certificates,unzip,xz-utils,zstd,htop,tmux,libatomic1,sysv-rc,dbus-daemon,kali-archive-keyring,bash-completion,net-tools,iputils-ping"
 # Herramientas de Kali (no pesadas, sin interfaz gráfica)
-TOOLS="${TOOLS:-nmap netcat-traditional hydra sqlmap gobuster nikto whois dnsutils python3 hashid ncat tcpdump openssh-client dirb ffuf}"
+TOOLS="${TOOLS:-nmap netcat-traditional hydra sqlmap gobuster nikto whois dnsutils python3 hashid ncat tcpdump openssh-client dirb ffuf nano file binutils xxd john tree jq sqlite3 zip}"
 
 sudo mkdir -p "$W"
 if [ ! -f "$ROOT/.stage2" ]; then
@@ -45,6 +45,7 @@ sudo rm -f "$ROOT/usr/bin/qemu-aarch64-static"
 sudo mkdir -p "$ROOT/usr/share/doc"
 
 echo "== capa unkernel =="
+sudo rm -f "$ROOT/usr/sbin/init"   # permite repetir la capa sobre un ROOT ya construido
 # Se reutilizan helpers del repo de unkernel (install_tree, install_user)
 guest="$UK"
 . "$UK/lib/stage.sh"
