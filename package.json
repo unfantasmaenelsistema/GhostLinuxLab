@@ -1,0 +1,20 @@
+{
+  "name": "ghostlinuxlab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GhostLinux Lab: Linux real (Kali, Debian, Alpine) en el navegador para Ghost Academy",
+  "license": "MIT",
+  "scripts": {
+    "build": "python build.py",
+    "serve": "node node_modules/http-server/bin/http-server site -p 8099 -c-1",
+    "deploy": "python deploy.py"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "unkernel": "0.3.0-261202-b033dc7"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

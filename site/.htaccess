@@ -1,0 +1,22 @@
+# GhostLinux Lab - Apache/LiteSpeed (cPanel). Misma carpeta que index.html.
+Options -Indexes
+
+# Tipos: wasm con su MIME (compilacion en streaming) y modulos .mjs como JS
+AddType application/wasm .wasm
+AddType text/javascript .mjs
+AddType application/octet-stream .erofs
+
+# Nada de gzip en las imagenes ni el kernel: romperia las lecturas por rangos (Range)
+<IfModule mod_deflate.c>
+  SetEnvIfNoCase Request_URI "\.(erofs|wasm)$" no-gzip dont-vary
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(erofs|wasm)$">
+    Header set Accept-Ranges bytes
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
