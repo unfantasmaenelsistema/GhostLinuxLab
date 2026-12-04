@@ -33,10 +33,15 @@ ul{padding-left:20px}li{margin:3px 0}
 <div class="card">
 <ol>
 <li>Abre un <b>Terminal</b> desde el panel de abajo (o la pestaña «consola», que ya está abierta). Eres el usuario <code>user</code> y <code>sudo</code> funciona sin contraseña.</li>
-<li>Abre el <b>Lanzador</b> (esquina inferior izquierda): la carpeta <b>Kali</b> trae herramientas con una guía corta, y <b>Retos</b> trae los ejercicios con bandera.</li>
+<li>Abre el <b>Lanzador</b> (esquina inferior izquierda): la carpeta <b>Kali</b> trae herramientas con una guía corta, <b>Prácticas</b> trae 8 lecciones guiadas con verificación automática y <b>Retos</b> trae los ejercicios con bandera.</li>
 <li>Todo corre en <i>tu</i> navegador (WebAssembly). No hay servidor: lo que hagas no sale de tu equipo.</li>
 </ol>
 </div>
+
+<h2>Prácticas guiadas</h2>
+<p>Ocho lecciones para aprender Linux paso a paso: ficheros, permisos y usuarios, procesos, texto (grep, awk, sort), red local, scripts de bash, información del sistema y compresión. Cada una abre una carpeta con las tareas; cuando termines, ejecuta:</p>
+<pre>python3 verificar.py</pre>
+<p>Te dice qué tareas están bien y cuáles faltan (con una pista), y cuenta las lecciones superadas.</p>
 
 <h2>Retos con bandera</h2>
 <p>Cada reto arranca sus propios servicios o ficheros dentro de Kali y se ataca contra <code>localhost</code>. Cuando encuentres una bandera con formato <code>GLL{...}</code>, compruébala dentro de la carpeta del reto:</p>
@@ -53,6 +58,10 @@ ul{padding-left:20px}li{margin:3px 0}
 <tr><td>7 Análisis de logs</td><td>Reconstruir un ataque SSH</td><td>grep, awk, sort, uniq</td></tr>
 <tr><td>8 Contraseñas y hashes</td><td>Crackear hashes MD5 con diccionario</td><td>john, hashid, python3</td></tr>
 <tr><td>9 Archivo sospechoso</td><td>Análisis forense básico</td><td>file, strings, xxd, base64</td></tr>
+<tr><td>10 Escalada de privilegios</td><td>De usuario limitado a root con un sudo mal configurado</td><td>su, sudo -l, find</td></tr>
+<tr><td>11 ZIP con clave</td><td>Romper la clave de un ZIP con diccionario</td><td>fcrackzip, zip2john, john, unzip</td></tr>
+<tr><td>12 Cookie manipulable</td><td>Cambiar el rol guardado en una cookie</td><td>curl, base64</td></tr>
+<tr><td>13 Path traversal</td><td>Leer ficheros fuera de la carpeta pública</td><td>curl</td></tr>
 </table>
 <div class="card warn">Úsalo solo contra los objetivos de estos ejercicios. Atacar sistemas ajenos sin autorización es delito.</div>
 

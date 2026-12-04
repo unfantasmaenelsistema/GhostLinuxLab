@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: MIT
+// Ghost Academy: reto 11 (generado por desktop/gen_retos.py).
+import { tool } from "../_tool.ts";
+
+export default tool({
+	id: "reto11",
+	title: "Reto 11 · ZIP con clave",
+	desc: "Rompe la clave de un ZIP con un diccionario",
+	icon: "🗜",
+	colors: ["#ca8a04", "#422006"],
+	pre: ["python3 \"$PWD/.srv/mk.py\""],
+	intro: ["secreto.zip esta protegido con contrasena. Dentro hay una nota con la bandera.", "1) Mira que es:                      $ file secreto.zip ; unzip -l secreto.zip", "2) Ataque de diccionario:            $ fcrackzip -u -D -p pass.txt secreto.zip", "3) Abrelo con la clave:              $ unzip -P <clave> secreto.zip && cat nota.txt", "Alternativa con John:                $ zip2john secreto.zip > h.txt ; john --wordlist=pass.txt h.txt", "Al terminar:  $ python3 comprobar.py 'GLL{...}'   (verifica tu bandera y cuenta tu progreso)"],
+	files: {"comprobar.py": "import hashlib, os, sys\nH = \"ade2378950e42e2706c61b58cfdb5474d28dbced8d8d560081e9366ff2d225ba\"\nN = 11\nTOTAL = 13\nP = os.path.expanduser(\"~/.ghostlab-progreso\")\n\ndef hechos():\n    return sorted(set(open(P).read().split())) if os.path.exists(P) else []\n\ndef resumen():\n    h = [x for x in hechos() if x.startswith(\"reto\")]\n    print(\"Progreso: %d/%d retos superados (%s)\" % (len(h), TOTAL, \", \".join(h) or \"ninguno\"))\n\nf = \" \".join(sys.argv[1:]).strip()\nif not f:\n    print(\"Uso: python3 comprobar.py 'GLL{...}'\")\n    resumen()\nelif hashlib.sha256(f.encode()).hexdigest() == H:\n    if \"reto%d\" % N not in hechos():\n        open(P, \"a\").write(\"reto%d\\n\" % N)\n    print(\"CORRECTO. Reto superado.\")\n    resumen()\nelse:\n    print(\"No es esa. Sigue buscando.\")\n", "pass.txt": "123456\npassword\n12345678\nqwerty\nabc123\nmonkey\nletmein\ntrustno1\ndragon\nbaseball\niloveyou\nmaster\nsunshine\nashley\nbailey\npassw0rd\nshadow\n123123\n654321\nsuperman\nqazwsx\nmichael\nfootball\nwelcome\njesus\nninja\nmustang\npassword1\nadmin\nadmin123\nroot\ntoor\nprincess\nazerty\nhola1234\ncontrasena\n123456789\n1234567\n111111\n000000\nfreedom\nwhatever\nstarwars\nhunter\ncharlie\n696969\nbatman\naccess\nflower\nhello\ncheese\nlovely\njordan\npepper\nzaq12wsx\nlove\ndragon2020\nsummer\nghost\nfantasma\nkali\nlinux\nsecret\nchangeme\ndefault\nguest\nlogin\npass\ntest\nqwerty123\nletmein1\nmaria\ncarlos\nalicante\nmadrid\n", ".srv/mk.py": "import os, subprocess\nb = os.path.dirname(os.path.abspath(__file__))\nd = os.path.dirname(b)\nopen(os.path.join(d, \"nota.txt\"), \"w\").write(\"Nota interna\nBandera: GLL{zip_cae_con_diccionario}\n\")\nz = os.path.join(d, \"secreto.zip\")\nif os.path.exists(z): os.remove(z)\nsubprocess.run([\"zip\", \"-q\", \"-P\", \"fantasma\", z, \"nota.txt\"], cwd=d, check=True)\nos.remove(os.path.join(d, \"nota.txt\"))\n"},
+});

@@ -12,7 +12,7 @@ MIRROR="${MIRROR:-http://http.kali.org/kali}"
 
 BASE="sudo,procps,less,vim-tiny,iproute2,curl,wget,ca-certificates,unzip,xz-utils,zstd,htop,tmux,libatomic1,sysv-rc,dbus-daemon,kali-archive-keyring,bash-completion,net-tools,iputils-ping"
 # Herramientas de Kali (no pesadas, sin interfaz gráfica)
-TOOLS="${TOOLS:-nmap netcat-traditional hydra sqlmap gobuster nikto whois dnsutils python3 hashid ncat tcpdump openssh-client dirb ffuf nano file binutils xxd john tree jq sqlite3 zip}"
+TOOLS="${TOOLS:-nmap netcat-traditional hydra sqlmap gobuster nikto whois dnsutils python3 hashid ncat tcpdump openssh-client dirb ffuf nano file binutils xxd john tree jq sqlite3 zip man-db manpages socat lsof strace ltrace git bc ncdu fcrackzip crunch 7zip steghide libimage-exiftool-perl hexedit dos2unix telnet}"
 
 sudo mkdir -p "$W"
 if [ ! -f "$ROOT/.stage2" ]; then

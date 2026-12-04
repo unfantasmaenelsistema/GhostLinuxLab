@@ -6,7 +6,7 @@ Motor: [unkernel](https://github.com/pithings/unkernel) (kernel Linux compilado 
 
 ## Qué es
 
-Un **escritorio** completo (panel, lanzador, ventanas, varias terminales) con **Kali** y 9 **retos con bandera** (reconocimiento, web oculta, SQLi, fuerza bruta, netcat, buscar en el sistema, logs, hashes, forense), todo en español y sin conexión a Internet. Está basado en la página de unkernel; ver [desktop/README.md](desktop/README.md). La carpeta `site/` es la primera versión (solo terminal) y ya no se publica.
+Un **escritorio** completo (panel, lanzador, ventanas, varias terminales) con **Kali** y 13 **retos con bandera** y 8 **prácticas guiadas** con verificación automática (reconocimiento, web, SQLi, fuerza bruta, netcat, find/grep, logs, hashes, forense, escalada de privilegios, ZIP, cookies, path traversal), todo en español y sin conexión a Internet. Está basado en la página de unkernel; ver [desktop/README.md](desktop/README.md). La carpeta `site/` es la primera versión (solo terminal) y ya no se publica.
 
 ## Límites
 
