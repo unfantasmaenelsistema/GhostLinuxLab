@@ -48,7 +48,7 @@ python deploy.py              # despues: solo lo que cambio
 python deploy.py --done       # tras subirlo, marca el hosting al dia
 ```
 
-Sube el ZIP y descomprímelo en la carpeta de `index.html`. Si trae `_BORRAR_DEL_HOSTING.txt`, borra esos ficheros. `site/.htaccess` sirve `.wasm`/`.mjs` con su tipo, mantiene los rangos HTTP (sin gzip en `.erofs`/`.wasm`) y desactiva el listado de carpetas. Las imágenes se leen por trozos: el alumno no descarga los 176 MB.
+El ZIP queda en `../_subir_academy`; descomprímelo en la raíz de la academia (cae en `11_Recursos/Cursos/GhostLinux/lab/`). Si trae `_BORRAR_DEL_HOSTING.txt`, borra esos ficheros. `site/.htaccess` sirve `.wasm`/`.mjs` con su tipo, mantiene los rangos HTTP (sin gzip en `.erofs`/`.wasm`) y desactiva el listado de carpetas. Las imágenes se leen por trozos: el alumno no descarga los 176 MB.
 
 ## Licencia
 

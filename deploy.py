@@ -4,7 +4,8 @@
   python deploy.py --all    ZIP con todo el sitio (primera subida)
   python deploy.py --done   marca el ultimo ZIP como subido (guarda el estado)
 
-El ZIP se descomprime en la carpeta del hosting donde esta index.html.
+El ZIP queda en ../_subir_academy y se descomprime en la RAIZ de la academia:
+los ficheros caen en 11_Recursos/Cursos/GhostLinux/lab/ (donde va index.html).
 El estado (.deploy-state.json) no se sube a git: es la copia local de lo que hay en el hosting.
 """
 import hashlib, json, pathlib, subprocess, sys, time, zipfile
@@ -12,6 +13,9 @@ import hashlib, json, pathlib, subprocess, sys, time, zipfile
 root = pathlib.Path(__file__).parent
 site = root / "site"
 dist = root / "dist"
+# Ruta dentro de la raiz de la academia (el ZIP se descomprime en la raiz, como los de los demas cursos)
+PREFIX = "11_Recursos/Cursos/GhostLinux/lab/"
+out_dir = root.parent / "_subir_academy"
 state_file = root / ".deploy-state.json"
 pending_file = dist / "pending-state.json"
 
@@ -54,11 +58,12 @@ def main():
         return
 
     dist.mkdir(exist_ok=True)
-    name = dist / f"ghostlinuxlab-{time.strftime('%Y%m%d-%H%M')}{'-completo' if not old else ''}.zip"
+    out_dir.mkdir(exist_ok=True)
+    name = out_dir / f"ghostlinuxlab-{time.strftime('%Y%m%d-%H%M')}{'-completo' if not old else ''}.zip"
     with zipfile.ZipFile(name, "w") as z:
         for rel in changed:
             heavy = rel.endswith((".erofs", ".wasm"))
-            z.write(site / rel, rel, compress_type=zipfile.ZIP_STORED if heavy else zipfile.ZIP_DEFLATED)
+            z.write(site / rel, PREFIX + rel, compress_type=zipfile.ZIP_STORED if heavy else zipfile.ZIP_DEFLATED)
         if gone:
             z.writestr("_BORRAR_DEL_HOSTING.txt", "\n".join(gone) + "\n")
     pending_file.write_text(json.dumps(now, indent=1))
