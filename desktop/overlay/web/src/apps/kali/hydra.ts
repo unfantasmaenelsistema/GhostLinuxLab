@@ -11,7 +11,6 @@ export default tool({
 	 "#be123c",
 	 "#4c0519"
 	],
-	"net": true,
 	"intro": [
 	 "Prueba usuarios y contrasenas contra un servicio. pass.txt trae una lista corta.",
 	 "$ hydra -h",

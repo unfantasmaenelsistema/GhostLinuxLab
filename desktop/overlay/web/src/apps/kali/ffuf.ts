@@ -11,7 +11,6 @@ export default tool({
 	 "#f59e0b",
 	 "#451a03"
 	],
-	"net": true,
 	"intro": [
 	 "Sustituye FUZZ por cada palabra de la lista y filtra por codigo de respuesta.",
 	 "$ ffuf -u http://testphp.vulnweb.com/FUZZ -w common.txt -mc 200,301,302",

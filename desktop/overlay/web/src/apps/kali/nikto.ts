@@ -11,7 +11,6 @@ export default tool({
 	 "#7c3aed",
 	 "#2e1065"
 	],
-	"net": true,
 	"intro": [
 	 "Revisa un servidor web en busca de ficheros y cabeceras peligrosas.",
 	 "$ nikto -h http://testphp.vulnweb.com -maxtime 90s",

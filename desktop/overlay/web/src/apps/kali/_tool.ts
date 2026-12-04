@@ -20,6 +20,8 @@ export interface KaliTool {
 	files?: AppFiles;
 	/** Lineas de la guia; "$ cmd" se pinta como comando. */
 	intro: string[];
+	/** Comandos antes de la guia (p. ej. arrancar servicios de un reto). */
+	pre?: string[];
 }
 
 export function tool(t: KaliTool): TerminalApp {
@@ -34,6 +36,6 @@ export function tool(t: KaliTool): TerminalApp {
 		needs: t.net ? { net: true } : undefined,
 		packages: { kali: [] },
 		files: { ...(t.files as Record<string, string> | undefined), "LEEME.txt": text },
-		commands: ["clear", "cat LEEME.txt", "exec bash -l"],
+		commands: [...(t.pre ?? []), "clear", "cat LEEME.txt", "exec bash -l"],
 	};
 }

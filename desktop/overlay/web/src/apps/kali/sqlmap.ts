@@ -11,7 +11,6 @@ export default tool({
 	 "#dc2626",
 	 "#450a0a"
 	],
-	"net": true,
 	"intro": [
 	 "Prueba una URL con parametros contra una web de practicas.",
 	 "$ sqlmap -u 'http://testphp.vulnweb.com/listproducts.php?cat=1' --batch --dbs",

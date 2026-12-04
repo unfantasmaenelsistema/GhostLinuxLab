@@ -11,7 +11,6 @@ export default tool({
 	 "#16a34a",
 	 "#052e16"
 	],
-	"net": true,
 	"intro": [
 	 "Busca rutas ocultas con una lista de palabras (common.txt, en esta carpeta).",
 	 "$ gobuster dir -u http://testphp.vulnweb.com -w common.txt -t 10",
