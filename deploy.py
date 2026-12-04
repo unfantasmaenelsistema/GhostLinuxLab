@@ -65,7 +65,7 @@ def main():
             heavy = rel.endswith((".erofs", ".wasm"))
             z.write(site / rel, PREFIX + rel, compress_type=zipfile.ZIP_STORED if heavy else zipfile.ZIP_DEFLATED)
         if gone:
-            z.writestr("_BORRAR_DEL_HOSTING.txt", "\n".join(gone) + "\n")
+            z.writestr("_BORRAR_DEL_HOSTING.txt", "\n".join(PREFIX + g for g in gone) + "\n")
     pending_file.write_text(json.dumps(now, indent=1))
     print(f"ZIP: {name}  ({name.stat().st_size / 1e6:.1f} MB)")
     for r in changed:
