@@ -4,6 +4,11 @@ Linux real en el navegador para practicar comandos sin VirtualBox: **Kali**, **D
 
 Motor: [unkernel](https://github.com/pithings/unkernel) (kernel Linux compilado a WebAssembly, programas aarch64 sin modificar).
 
+## Dos versiones
+
+- **`site/`**: terminal sencilla (la que está publicada ahora).
+- **`desktop/`**: escritorio completo (panel, lanzador, ventanas, varias terminales) basado en la página de unkernel, con la marca de Ghost Academy y herramientas de Kali. En desarrollo; ver [desktop/README.md](desktop/README.md).
+
 ## Límites
 
 - Todo se guarda en memoria: al recargar se borra.
